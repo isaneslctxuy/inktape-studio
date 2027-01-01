@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>砚盘 · InkTape Studio — 国风财经与宏观数据美学制图终端</title>
+  <meta name="description" content="Turn raw stock, macro, and portfolio CSV data into Five-Color Guofeng Xuan-paper financial infographics sized for X (16:9), Xiaohongshu (3:4), and WeChat covers locally in your browser." />
+  <link rel="stylesheet" href="./design-system/tokens.css" />
+  <link rel="stylesheet" href="./design-system/ornaments.css" />
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body class="gf-page" data-gf-theme="moyun">
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="gf-seal-baiwen">砚盘</span>
+        <div>
+          <div class="brand-title">砚盘 · InkTape Studio</div>
+          <div class="brand-sub gf-muted" id="solarLine">五色观财经制图终端 · 确定性量化指标 · 多端无损矢量</div>
+        </div>
+      </div>
+
+      <div class="preset-bar" id="presetBar"></div>
+
+      <div class="top-actions">
+        <button class="gf-btn gf-btn--ghost" id="btnActivate" type="button">激活授权码</button>
+        <a class="gf-btn gf-btn--primary" id="btnUpgrade" href="https://www.creem.io/product/prod_3p92vDVMt5RP7h0wMFuADT" target="_blank" rel="noopener">解锁 Pro · $29</a>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar gf-song-frame">
+        <section class="ctl-block">
+          <div class="ctl-hd"><span>1. 画幅比例与市场语义</span><span class="gf-muted gf-num">3 RATIOS</span></div>
+          <div class="ratio-row" id="ratioRow"></div>
+          <div class="seg-row" style="margin-top:8px;">
+            <button class="seg-btn active" id="btnMarketUs" type="button">美股 · 绿涨红跌</button>
+            <button class="seg-btn" id="btnMarketCn" type="button">A股 · 红涨绿跌</button>
+          </div>
+        </section>
+
+        <section class="ctl-block">
+          <div class="ctl-hd"><span>2. 一纸四彩矿彩主题</span><span class="gf-muted gf-num">60-30-10</span></div>
+          <div class="theme-grid" id="themeGrid">
+            <button class="th-btn active" data-theme="moyun" type="button">墨韵</button>
+            <button class="th-btn" data-theme="qinglv" type="button">青绿</button>
+            <button class="th-btn" data-theme="dunhuang" type="button">敦煌</button>
+            <button class="th-btn" data-theme="qingci" type="button">青瓷</button>
+          </div>
+        </section>
+
+        <section class="ctl-block">
+          <div class="ctl-hd"><span>3. 标题、署名与量化叠加</span></div>
+          <div class="field-stack">
+            <input class="gf-input" id="inpTitle" type="text" placeholder="研报主标题" />
+            <input class="gf-input" id="inpSub" type="text" placeholder="副标题 / 观察注记" />
+            <div class="field-2col">
+              <input class="gf-input gf-num" id="inpHandle" type="text" value="@NB_forsure" placeholder="署名/账号" />
+              <input class="gf-input" id="inpSeal" type="text" value="砚盘" maxlength="2" placeholder="印章2字" />
+            </div>
+            <div class="field-2col">
+              <input class="gf-input" id="inpUnit" type="text" value="$" placeholder="单位 ($/%)" />
+              <input class="gf-input" id="inpSource" type="text" value="Market Close" placeholder="信源标注" />
+            </div>
+            <div class="check-row">
+              <label><input type="checkbox" id="chkSma" checked /> 叠加均线 (SMA)</label>
+              <label><input type="checkbox" id="chkDd" checked /> 最大回撤阴影带</label>
+            </div>
+          </div>
+        </section>
+
+        <section class="ctl-block" style="flex:1;display:flex;flex-direction:column;">
+          <div class="ctl-hd"><span>4. 行情 CSV 数据（日期,主值,基准,批注）</span></div>
+          <textarea class="csv-area gf-num" id="csvInput" spellcheck="false"></textarea>
+        </section>
+      </aside>
+
+      <section class="preview-pane gf-song-frame">
+        <div class="preview-toolbar">
+          <div class="live-stats gf-num" id="liveStats">解析中...</div>
+          <div class="export-btns">
+            <button class="gf-btn gf-btn--ghost" id="btnCopySvg" type="button">复制 SVG</button>
+            <button class="gf-btn gf-btn--ghost" id="btnDlSvg" type="button">下载矢量 SVG</button>
+            <button class="gf-btn gf-btn--primary" id="btnDlPng" type="button">导出 4K PNG (Pro 无水印)</button>
+          </div>
+        </div>
+        <div class="canvas-holder" id="svgHost"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Creem License Modal -->
+  <div class="modal-mask" id="licenseModal" hidden>
+    <div class="modal-card gf-song-frame" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 class="gf-heading">激活 InkTape Studio Pro</h2>
+        <button class="gf-btn gf-btn--ghost" id="btnCloseModal" type="button" style="height:28px;padding:0 10px;">关闭</button>
+      </div>
+      <p class="gf-muted" style="margin:10px 0 14px;">一次买断 $29，永久解锁 300DPI 4K PNG 无水印导出、全三端尺寸自定义署名及完整矢量源文件导出。</p>
+      <input class="gf-input gf-num" id="keyInput" type="text" placeholder="粘贴您的 Creem License Key..." autocomplete="off" />
+      <div class="modal-msg" id="modalMsg"></div>
+      <div class="modal-actions">
+        <a class="gf-btn gf-btn--ghost" href="https://www.creem.io/product/prod_3p92vDVMt5RP7h0wMFuADT" target="_blank" rel="noopener">前往 Creem 购买 ($29) ↗</a>
+        <button class="gf-btn gf-btn--primary" id="btnVerifyKey" type="button">立即验证</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
