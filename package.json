@@ -1,0 +1,9 @@
+{
+  "name": "inktape-studio",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "InkTape Studio (砚盘) — Guofeng Five-Color financial & macro infographic engine with deterministic quant math (Max Drawdown, Sharpe, SMA, Heckbert ticks) and multi-platform vector export.",
+  "scripts": {
+    "test": "node --test tests/inktape.test.js"
+  }
+}
